@@ -1,0 +1,23 @@
+[Unit]
+Description=SSD1306 OLED system statistics display
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=i2c
+WorkingDirectory=/opt/oled-stats
+ExecStart=/opt/oled-stats/OledStats
+Restart=on-failure
+RestartSec=5
+Environment=DOTNET_ENVIRONMENT=Production
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
